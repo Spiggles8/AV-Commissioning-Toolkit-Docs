@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field guide · AV Commissioning Toolkit</title>
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<a href="#contents" class="brand"><svg viewBox="0 0 48 32" width="40" aria-hidden="true"><path d="M3 28 15 4l12 24M9 18h13" stroke="#63bbff" stroke-width="5" fill="none"/><path d="M20 5l12 23L45 4" stroke="white" stroke-width="5" fill="none"/></svg>AV Commissioning Toolkit</a>
+<a class="release" href="https://github.com/Spiggles8/AV-Commissioning-Toolkit/releases/tag/v0.3.8">Release notes ↗</a>
+</div></header>
+<div class="layout">
+<aside><details id="contents" open>
+<summary>Table of contents</summary>
+<nav aria-label="Guide sections">
+<a href="#install">Install</a>
+<a href="#tour">A tour of the toolkit</a>
+<div id="topics"></div>
+<a href="#updates">Updates and local data</a>
+<a href="#feedback">Feedback and development</a>
+</nav>
+</details></aside>
+<main>
+<div class="intro">
+<div class="version">WINDOWS x64 &nbsp; / &nbsp; v0.3.8</div>
+<h1>Field guide</h1>
+<p>Set up room equipment, check signals and troubleshoot connections with AV Commissioning Toolkit.</p>
+<svg class="signal" viewBox="0 0 260 130" aria-hidden="true">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#8aaecf"/></pattern></defs>
+<rect width="260" height="130" fill="url(#grid)"/>
+<path stroke="#87c1ff" stroke-width="2" fill="none" d="M0 65H32V38H88V92H144V38H200V92H245V65H260"/>
+<path stroke="#1566bc" stroke-width="3" fill="none" d="M0 65H22C52 65 56 10 82 10S116 120 143 120S182 65 216 65H260"/>
+</svg></div>
+<details class="chapter" id="install">
+<summary>Install</summary>
+<p>Downloads require access to the private GitHub repository. Sign in and download the Windows installer and its checksum to the same folder.</p>
+<p class="links"><a href="https://github.com/Spiggles8/AV-Commissioning-Toolkit/releases/download/v0.3.8/AV-Commissioning-Toolkit-0.3.8-x64.msi">Windows x64 installer ↗</a><a href="https://github.com/Spiggles8/AV-Commissioning-Toolkit/releases/download/v0.3.8/AV-Commissioning-Toolkit-0.3.8-x64.msi.sha256">SHA-256 checksum ↗</a></p>
+<details class="extra"><summary>Verify the download with PowerShell</summary>
+<p>Open PowerShell in the download folder. If the check fails, stop and download both files again from the same release.</p>
+<pre><code>$msi = 'AV-Commissioning-Toolkit-0.3.8-x64.msi'
+$expected = ((Get-Content "$msi.sha256" -Raw) -split '\s+')[0]
+if ((Get-FileHash $msi -Algorithm SHA256).Hash -ne $expected) {
+    throw 'Checksum mismatch'
+}
+'Checksum matches'</code></pre></details>
+<ol><li>Close the toolkit. Check the MSI under <strong>Properties → Digital Signatures</strong>. Verify the personal certificate independently before accepting a Windows warning.</li>
+<li>Run the installer. The .NET runtime is included.</li>
+<li>Open <strong>AV Commissioning Toolkit</strong> from Start as a standard user. Some changes require administrator approval.</li></ol>
+</details>
+<details class="chapter" id="tour" open>
+<summary>A tour of the toolkit</summary>
+<p>Choose a section to see its controls. Screenshots use sample devices and network addresses.</p>
+<div id="sections"></div>
+<noscript>Enable JavaScript to load the interactive tour.</noscript>
+</details>
+<details class="chapter" id="updates"><summary>Updates and local data</summary>
+<p>Close the app and run the newer MSI to upgrade from 0.3.7 to 0.3.8. Portable copies remain separate. Both editions use the current Windows account’s <code>%LOCALAPPDATA%\AVCommissioningToolkit-Preview</code> folder. Preferences carry over on the same account.</p>
+<p>Under <strong>Settings → Storage &amp; cleanup</strong>, adjust the retention period to preview affected files. Logs default to 30 days. Network and display recovery files are retained indefinitely unless you run manual cleanup.</p>
+<p>Check the preview before choosing <strong>Delete previewed files</strong>. Deletion is permanent. Keep personal files outside the managed folders. Setup leaves saved exports and recordings in place.</p>
+</details>
+<details class="chapter" id="feedback"><summary>Feedback and development</summary>
+<p><a href="https://github.com/Spiggles8/AV-Commissioning-Toolkit/issues/new/choose">Report a bug or request a feature ↗</a> with repository access. Include the version, affected tab and steps to reproduce. Remove private device names, addresses and recordings.</p>
+<p>Developers with access can build the source on Windows using the .NET 10 SDK.</p>
+<pre><code>dotnet build AVCommissioningToolkit.sln -c Release</code></pre>
+<details class="extra"><summary>Build the personal installer</summary><p>Use a clean Git checkout and the project’s signing certificate. Run all four test projects and follow the <a href="https://github.com/Spiggles8/AV-Commissioning-Toolkit#user-content-feedback-and-development-content">installer instructions in the repository ↗</a> before packaging a new version.</p></details>
+</details>
+<footer>AV Commissioning Toolkit &nbsp; · &nbsp; 0.3.8</footer>
+</main></div>
+</body></html>
