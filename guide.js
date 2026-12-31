@@ -13,7 +13,7 @@ const topics = [
   ['camera','Camera','#af6805','M2 6h13v12H2z M15 10l7-4v12l-7-4z',
    'Check the model and driver details, then select <b>Start preview</b> to inspect framing and stream health. Record an MP4 with the Windows default microphone and optionally add the local date and time.', 'Camera details, framing grid and recording options'],
   ['bluetooth--usb','Bluetooth / USB','#196fc4','M6 6l12 12-6 4V2l6 4L6 18',
-   'Select a paired Bluetooth audio device. Choose <b>Connect</b> or <b>Disconnect</b> to preserve pairing. <b>Remove device</b> forgets the pairing. The list refreshes every eight seconds while the Bluetooth tab is visible.'],
+   'Select a supported paired speaker or headset. Choose <b>Disconnect</b> and wait for <b>Paired but not connected</b>. Choose <b>Connect</b> to reconnect. Check the activity log for the audio output and, if available, microphone input to become active.</p><p>Both buttons keep the pairing. Use <b>Remove device</b> only to forget it. The list refreshes every eight seconds while the Bluetooth tab is visible.</p><p>If you see “Unable to cast object” when connecting or disconnecting, <a href="#install">upgrade to 0.3.9</a>. Reopen the toolkit from Start and check the version in the title bar.'],
   ['settings','Settings','#536781','M4 7h3m4 0h9M4 17h9m4 0h3 M7 4h4v6H7z M13 14h4v6h-4z',
    'Open <b>Settings</b> in the upper-right corner to change themes, manage storage or adjust preferences. Turn on <b>Read-only mode</b> to inspect equipment without changing device settings.', 'Appearance, privacy, storage and logging preferences'],
   ['activity-log','Activity log','#536781','M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
