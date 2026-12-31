@@ -26,7 +26,7 @@ function screenshots(label, images) {
   panel.innerHTML = '<summary>' + label + '</summary>';
   for (const [file, description] of images) {
     const link = document.createElement('a');
-    link.href = 'screenshots/' + file + '.png';
+    link.href = 'screenshots/' + file + '.png?v=0.3.9';
     link.target = '_blank';
     link.rel = 'noopener';
     const image = new Image();
